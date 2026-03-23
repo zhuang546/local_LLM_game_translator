@@ -1,7 +1,10 @@
-# Python
+.DS_Store
 __pycache__/
 build/
 dist/
-Config/
-test/Temp Files/
 *.spec
+
+src/config/
+tests/
+
+.venv/

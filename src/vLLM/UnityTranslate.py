@@ -3,10 +3,10 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import PlainTextResponse
 from time import perf_counter
-from VLLMTranslatorManager import VLLMTranslatorManager
+from vLLM.TranslateManager import VLLMTranslatorManager
 import uvicorn
 from os import path, mkdir
-import VLLMDefaultConfig
+import vLLM.DefaultConfig as DefaultConfig
 from sys import argv
 
 '''
@@ -15,7 +15,7 @@ from sys import argv
 '''
 
 class UnityServerTranslator:
-    default_config = VLLMDefaultConfig.default_config_MToolServerTranslator
+    default_config = DefaultConfig.default_config_MToolServerTranslator
     def __init__(self, debug=False):
         self.debug = debug
         config_folder = path.join(path.dirname(path.abspath(argv[0])), 'Config')

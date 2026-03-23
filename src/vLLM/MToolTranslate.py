@@ -1,11 +1,11 @@
-# 构建命令：pyinstaller -F --clean MToolTranslator.py
+# 构建命令：pyinstaller -F --clean MToolServerTranslator.py
 from os import path, mkdir
 from json import load, dump
 from tqdm import tqdm
 from re import compile
 from sys import argv
-import VLLMDefaultConfig
-from VLLMTranslatorManager import VLLMTranslatorManager
+import vLLM.DefaultConfig as DefaultConfig
+from vLLM.TranslateManager import VLLMTranslatorManager
 
 '''
 MToolTranlator 类：
@@ -15,7 +15,7 @@ MToolTranlator 类：
 将文本分组，分批处理，以便可以任何时候中断翻译过程，下次继续
 '''
 class MToolServerTranslator():
-    default_config = VLLMDefaultConfig.default_config_MToolServerTranslator
+    default_config = DefaultConfig.default_config_MToolServerTranslator
 
     ascii_only_pattern = compile(r'^[\x20-\x7E\u3000\n\r]+$') # 包含全角空格和换行符
     def __init__(self,debug=False):

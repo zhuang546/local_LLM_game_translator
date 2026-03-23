@@ -1,23 +1,23 @@
 # 构建命令：pyinstaller -F --clean MToolTranslator.py
-from OllamaTranslatorManager import OllamaTranslatorManager
+from Ollama.TranslateManager import TranslateManager
 from os import path, mkdir
 from json import load, dump
 from tqdm import tqdm
 from re import compile
 from sys import argv
-import OllamaDefaultConfig
+import Ollama.DefaultConfig as DefaultConfig
 
 from OllamaServer import OllamaServer # 测试用，本身并不依赖
 
 '''
-MToolTranlator 类：
+MToolTranslate 类：
 通过其父类 ConfigManager 类管理配置参数
 用于批量翻译由MTool导出的json格式待翻译文本
 机制说明：
 将文本分组，分批处理，以便可以任何时候中断翻译过程，下次继续
 '''
-class MToolTranslator(OllamaTranslatorManager):
-    default_config = OllamaDefaultConfig.default_config_MToolLocalTranslator
+class MToolTranslate(TranslateManager):
+    default_config = DefaultConfig.default_config_MToolTranslate
 
     ascii_only_pattern = compile(r'^[\x20-\x7E]+$')
     def __init__(self):
@@ -28,8 +28,8 @@ class MToolTranslator(OllamaTranslatorManager):
         self.config_path = path.join(config_folder,'MToolTranslator_config.ini')
         self.messages_path = path.join(config_folder,'MToolTranslator_messages.json')
 
-        super().__init__(self.config_path, self.messages_path, MToolTranslator.default_config) # 调用父类初始化配置，这里传入了一个不同的默认配置
-        self.group_length = self.config.getint('Extra', 'group_length', fallback=int(MToolTranslator.default_config['Extra']['group_length'])) # 分组长度
+        super().__init__(self.config_path, self.messages_path, MToolTranslate.default_config) # 调用父类初始化配置，这里传入了一个不同的默认配置
+        self.group_length = self.config.getint('Extra', 'group_length', fallback=int(MToolTranslate.default_config['Extra']['group_length'])) # 分组长度
         self.file_path = ''
         
     
@@ -62,14 +62,14 @@ class MToolTranslator(OllamaTranslatorManager):
 
         for index, group in enumerate(groups):
             # 检查是否已存在翻译文件
-            temp_filepath = MToolTranslator.get_temp_file_path(self.file_path, index+1)
+            temp_filepath = MToolTranslate.get_temp_file_path(self.file_path, index+1)
             if path.isfile(temp_filepath):
                 print(f'已存在第{index+1}批文本的翻译文件：', temp_filepath)
                 continue
             # 如果没有，则翻译当前批的文本
             translated_texts = {}
             for key, text in tqdm(group.items(), desc=f'翻译第{index+1}批文本'):
-                if not MToolTranslator.ascii_only_pattern.match(key):
+                if not MToolTranslate.ascii_only_pattern.match(key):
                     translated_texts[key] = self.translator.translate(key) 
                 else:
                     translated_texts[key] = key
@@ -85,7 +85,7 @@ class MToolTranslator(OllamaTranslatorManager):
         # 从缓存文件中读取并合并所有翻译结果
         translated_texts = {}
         for index, group in enumerate(groups):
-            temp_filepath = MToolTranslator.get_temp_file_path(self.file_path, index+1)
+            temp_filepath = MToolTranslate.get_temp_file_path(self.file_path, index+1)
             with open(temp_filepath, 'r', encoding='utf-8') as f:
                 translated_texts.update(load(f))
 
@@ -95,7 +95,7 @@ class MToolTranslator(OllamaTranslatorManager):
                 retranslated = self.translator.translate(key)
                 translated_texts[key] = retranslated
                 error_texts[key] = f'{retranslated}\n【原文：{value}】'
-            error_file_path = MToolTranslator.get_temp_file_path(self.file_path, 'error')
+            error_file_path = MToolTranslate.get_temp_file_path(self.file_path, 'error')
             with open(error_file_path, 'w', encoding='utf-8') as f:
                 dump(error_texts, f, indent=4, ensure_ascii=False)
             print('有疑似错误文本，已重新翻译并输出到文件：', error_file_path)
@@ -120,6 +120,6 @@ class MToolTranslator(OllamaTranslatorManager):
 if __name__ == "__main__":
     # 测试
     OllamaServer.start_ollama_server()
-    mtool = MToolTranslator()
+    mtool = MToolTranslate()
     mtool.run(argv)
     OllamaServer.sys_exit()

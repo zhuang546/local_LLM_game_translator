@@ -6,22 +6,22 @@ from doctest import Example
 from fastapi import FastAPI, Request
 from fastapi.responses import PlainTextResponse
 from time import time
-from OllamaTranslatorManager import OllamaTranslatorManager
+from Ollama.TranslateManager import TranslateManager
 from OllamaServer import OllamaServer
 from os import path, mkdir
 from sys import argv
 import asyncio
 from time import time
 import uvicorn
-import OllamaDefaultConfig
+import Ollama.DefaultConfig as DefaultConfig
 
 '''
 这个类为XUnity.AutoTranslator插件提供翻译服务，
 它接受来自插件的GET请求，并返回翻译结果。
 '''
 
-class UnityLocalTranslator(OllamaTranslatorManager):
-    default_config = OllamaDefaultConfig.default_config_UnityLocalTranslator
+class UnityLocalTranslator(TranslateManager):
+    default_config = DefaultConfig.default_config_UnityTranslate
 
     def __init__(self):
 

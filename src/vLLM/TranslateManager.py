@@ -1,9 +1,9 @@
 # pyinstaller -F ConfigManager.py
-from VLLMTranslator import VLLMTranslator
+from vLLM.Translator import VLLMTranslator
 from os import path
 import configparser
 from json import load, dump
-import VLLMDefaultConfig
+import vLLM.DefaultConfig as DefaultConfig
 
 '''
 VLLMTranslatorManager 类：
@@ -13,8 +13,8 @@ VLLMTranslatorManager 类：
 
 class VLLMTranslatorManager:
     # 默认配置，用于初始化配置文件
-    default_glossary = VLLMDefaultConfig.default_glossary
-    default_virtual_history = VLLMDefaultConfig.default_virtual_history
+    default_glossary = DefaultConfig.default_glossary
+    default_virtual_history = DefaultConfig.default_virtual_history
 
     def __init__(self, config_path, glossary_path, history_path, default_config, debug=False):
 

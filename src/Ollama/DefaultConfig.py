@@ -40,7 +40,7 @@ default_glossary = {
     "おっぱい": "奶子"
 }
 
-default_config_UnityLocalTranslator = {
+default_config_UnityTranslate = {
     'Model': {
         'num_ctx': '2048',
         'num_predict': '256',
@@ -68,7 +68,7 @@ default_config_UnityLocalTranslator = {
     }
 }
 
-default_config_MToolLocalTranslator = {
+default_config_MToolTranslate = {
         'Model': {
             'num_ctx': '2048',
             'num_predict': '256',

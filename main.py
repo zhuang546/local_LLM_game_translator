@@ -1,14 +1,14 @@
 # 构建命令：pyinstaller -F --clean main.py
-from MToolLocalTranslator import MToolTranslator
-from UnityLocalTranslator import UnityLocalTranslator
+from Ollama.MToolTranslate import MToolTranslate
+from Ollama.UnityTranslate import UnityLocalTranslator
 from sys import argv
-from OllamaServer import OllamaServer
+from Ollama.OllamaServer import OllamaServer
 
 if __name__ == "__main__":
     OllamaServer.start_ollama_server() # 启动Ollama服务器
     if len(argv) > 1:
         print('检测到离线翻译文件：', argv[1],'，使用离线翻译模式。')
-        mtool_translator = MToolTranslator()
+        mtool_translator = MToolTranslate()
         mtool_translator.run()
         OllamaServer.sys_exit()
 
@@ -19,7 +19,7 @@ if __name__ == "__main__":
     choice = input("请输入选项 (1 或 2): ").strip()
     if choice == '1':
         print("已选择离线模式。")
-        mtool_translator = MToolTranslator()
+        mtool_translator = MToolTranslate()
         mtool_translator.run()
     elif choice == '2':
         print("已选择在线模式。")
